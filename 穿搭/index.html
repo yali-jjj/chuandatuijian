@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日穿搭决策器 | 随机搭配助手</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <div class="decision-card">
+            <header>
+                <h1>👕 今日穿搭决策器</h1>
+                <p class="subtitle">✨ 专注选择困难 · 一键生成灵感 ✨</p>
+            </header>
+
+            <div class="display-area">
+                <div class="icons">
+                    <span id="topIcon">❓</span>
+                    <span id="bottomIcon">❓</span>
+                    <span id="shoeIcon">❓</span>
+                    <span id="accIcon" style="display: none;">❓</span>
+                </div>
+                <div class="outfit-text">
+                    <span id="outfitName">点击下方按钮生成穿搭</span>
+                </div>
+                <div class="tag-line">
+                    <span id="tagText">✨ 寻找今天的穿搭灵感</span>
+                </div>
+                <div id="deleteContainer" style="display: none; margin-top: 15px;">
+                    <button id="deleteItemBtn" class="delete-btn">🗑️ 删除此单品</button>
+                </div>
+            </div>
+
+            <button id="generateBtn" class="main-btn">🎲 换一套搭配 🎲</button>
+
+            <div class="action-buttons">
+                <button id="openUploadBtn" class="secondary-btn">➕ 添加我的单品</button>
+            </div>
+
+            <div class="filter-section">
+                <p>根据场景挑选搭配</p>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-style="daily">日常通勤</button>
+                    <button class="filter-btn" data-style="work">面试/职场</button>
+                    <button class="filter-btn" data-style="date">约会/聚会</button>
+                    <button class="filter-btn" data-style="mine">我的衣橱</button>
+                    <button class="filter-btn" data-style="all">全部风格</button>
+                </div>
+            </div>
+
+            <footer>
+                <p>为你精选并随机生成的今日穿搭精选</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- 上传弹窗 -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>➕ 添加我的衣服</h2>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label>衣服名称</label>
+                    <input type="text" id="itemName" placeholder="例如：白衬衫" required>
+                </div>
+                <div class="form-group">
+                    <label>衣物部位</label>
+                    <select id="itemPart" required>
+                        <option value="0">上衣 (Tops)</option>
+                        <option value="1">下装 (Bottoms)</option>
+                        <option value="2">鞋履 (Shoes)</option>
+                        <option value="3">配饰 (Accessories)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>所属风格</label>
+                    <select id="itemStyle" required>
+                        <option value="daily">日常通勤</option>
+                        <option value="work">面试/职场</option>
+                        <option value="date">约会/聚会</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>图标 (Emoji)</label>
+                    <div class="emoji-picker">
+                        <input type="radio" name="emoji" value="👕" id="e1" checked><label for="e1">👕</label>
+                        <input type="radio" name="emoji" value="👔" id="e2"><label for="e2">👔</label>
+                        <input type="radio" name="emoji" value="🧥" id="e3"><label for="e3">🧥</label>
+                        <input type="radio" name="emoji" value="👚" id="e7"><label for="e7">👚</label>
+                        <input type="radio" name="emoji" value="👗" id="e8"><label for="e8">👗</label>
+                        <input type="radio" name="emoji" value="🧶" id="e9"><label for="e9">🧶</label>
+                        <input type="radio" name="emoji" value="👖" id="e4"><label for="e4">👖</label>
+                        <input type="radio" name="emoji" value="🩳" id="e10"><label for="e10">🩳</label>
+                        <input type="radio" name="emoji" value="👟" id="e5"><label for="e5">👟</label>
+                        <input type="radio" name="emoji" value="👞" id="e6"><label for="e6">👞</label>
+                        <input type="radio" name="emoji" value="👢" id="e11"><label for="e11">👢</label>
+                        <input type="radio" name="emoji" value="👡" id="e12"><label for="e12">👡</label>
+                        <input type="radio" name="emoji" value="👠" id="e13"><label for="e13">👠</label>
+                        <input type="radio" name="emoji" value="🎩" id="e14"><label for="e14">🎩</label>
+                        <input type="radio" name="emoji" value="🧣" id="e15"><label for="e15">🧣</label>
+                        <input type="radio" name="emoji" value="👜" id="e16"><label for="e16">👜</label>
+                        <input type="radio" name="emoji" value="🕶️" id="e17"><label for="e17">🕶️</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>搭配描述</label>
+                    <input type="text" id="itemTag" placeholder="例如：清爽百搭，适合夏天" required>
+                </div>
+                <button type="submit" class="login-btn">确认添加</button>
+            </form>
+        </div>
+    </div>
+    <!-- 衣橱列表弹窗 -->
+    <div id="wardrobeModal" class="modal">
+        <div class="modal-content wardrobe-content">
+            <span class="close wardrobe-close">&times;</span>
+            <h2>📂 我的衣橱</h2>
+            <div id="wardrobeList" class="wardrobe-list">
+                <!-- 列表项将由 JS 动态生成 -->
+            </div>
+            <div class="wardrobe-empty" id="wardrobeEmpty" style="display: none;">
+                <p>👗 衣橱空空如也，快去添加单品吧！</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
